@@ -1,8 +1,6 @@
-// ==========================================
-// THUISINVENTARIS - SCRIPT.JS
-// ==========================================
 
-// Gegevens ophalen uit localStorage
+
+
 function haalLocatiesOp() {
     return JSON.parse(localStorage.getItem("thuisinventaris-locaties")) || [];
 }
@@ -11,7 +9,7 @@ function haalSpullenOp() {
     return JSON.parse(localStorage.getItem("thuisinventaris-spullen")) || [];
 }
 
-// Gegevens opslaan
+
 function slaLocatiesOp(locaties) {
     localStorage.setItem("thuisinventaris-locaties", JSON.stringify(locaties));
 }
@@ -20,15 +18,12 @@ function slaSpullenOp(spullen) {
     localStorage.setItem("thuisinventaris-spullen", JSON.stringify(spullen));
 }
 
-// Unieke ID maken
+
 function maakID() {
     return Date.now().toString() + Math.random().toString(16).slice(2);
 }
 
 
-// ==========================================
-// LOCATIES WEERGEVEN
-// ==========================================
 
 function toonLocaties() {
     const overzicht = document.getElementById("locaties-overzicht");
@@ -68,9 +63,7 @@ function toonLocaties() {
 }
 
 
-// ==========================================
-// LOCATIE VERWIJDEREN
-// ==========================================
+
 
 function verwijderLocatie(id) {
     const locaties = haalLocatiesOp();
@@ -103,9 +96,7 @@ function verwijderLocatie(id) {
 }
 
 
-// ==========================================
-// SPULLEN WEERGEVEN
-// ==========================================
+
 
 function toonSpullen() {
     const overzicht = document.getElementById("spullen-overzicht");
@@ -175,12 +166,11 @@ function toonRecenteSpullen() {
 
     const spullen = haalSpullenOp();
 
-    // Laat de nieuwste drie voorwerpen zien
+   
     const recent = spullen.slice(-3).reverse();
 
     overzicht.innerHTML = "";
 
-    // Wanneer er nog geen spullen zijn
     if (recent.length === 0) {
         overzicht.innerHTML = `
             <div class="w3-container w3-white w3-border w3-round-large w3-padding-32 w3-empty-state">
@@ -234,9 +224,7 @@ function toonRecenteSpullen() {
 }
 
 
-// ==========================================
-// SPUL VERWIJDEREN
-// ==========================================
+
 
 function verwijderSpul(id) {
     if (!confirm("Weet je zeker dat je dit voorwerp wilt verwijderen?")) {
@@ -253,9 +241,7 @@ function verwijderSpul(id) {
 }
 
 
-// ==========================================
-// LOCATIES IN HET KEUZEMENU
-// ==========================================
+
 
 function vulLocatieKeuze() {
     const keuze = document.getElementById("opbergplek");
@@ -284,9 +270,7 @@ function vulLocatieKeuze() {
 }
 
 
-// ==========================================
-// NIEUWE LOCATIE OPSLAAN
-// ==========================================
+
 
 const locatieForm = document.getElementById("locatie-form");
 
@@ -332,9 +316,6 @@ if (locatieForm) {
 }
 
 
-// ==========================================
-// NIEUW SPUL OPSLAAN
-// ==========================================
 
 const spulForm = document.getElementById("spul-form");
 
@@ -371,9 +352,7 @@ if (spulForm) {
 }
 
 
-// ==========================================
-// ZOEKEN EN FILTEREN
-// ==========================================
+
 
 const zoekveld = document.getElementById("zoek-spul");
 const categorieFilter = document.getElementById("filter-categorie");
@@ -387,9 +366,6 @@ if (categorieFilter) {
 }
 
 
-// ==========================================
-// PAGINA LADEN
-// ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
     toonLocaties();
@@ -398,9 +374,7 @@ document.addEventListener("DOMContentLoaded", function () {
     vulLocatieKeuze();
 });
 
-// ==========================================
-// UITLOGGEN
-// ==========================================
+
 
 const uitloggenKnop = document.getElementById("uitloggen-knop");
 
