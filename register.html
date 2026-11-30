@@ -128,7 +128,7 @@
             return;
         }
 
-        // Profielfoto controleren
+        
         if (!bestand || !bestand.type.startsWith("image/")) {
             alert("Selecteer een geldige profielfoto!");
             return;
@@ -137,13 +137,13 @@
         try {
             const foto = await verkleinFoto(bestand);
 
-            // Inloggegevens (zoals voorheen)
+            
             const gebruiker = {
                 username: waarde("username"),
                 password: wachtwoord
             };
 
-            // Profiel: alle ingevulde gegevens, zonder wachtwoord
+            
             const profiel = {
                 username: waarde("username"),
                 password_hint: waarde("password_hint"),
@@ -168,7 +168,7 @@
         }
     });
 
-    // Profielfoto als voorbeeld tonen
+    
     profielfoto.addEventListener("change", function() {
         const bestand = profielfoto.files[0];
         const preview = document.getElementById("preview");
